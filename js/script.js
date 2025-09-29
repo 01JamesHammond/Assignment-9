@@ -1,1 +1,19 @@
 console.log("script.js loaded");
+let endpoint = "https://api.giphy.com/v1/gifs/search?api_key=vCxYvz1nPzQi2ju1H1nKR28giU81COin&q=dogs&limit=25&offset=0&rating=g&lang=en&bundle=messaging_non_clips";
+
+let images = [];
+
+async function getDogFact() {
+    const response = await fetch(endpoint);
+    const data = await response.json();
+    console.log("data.length: " + data.data.length);
+    
+    let gifContainer = document.querySelector(".testing-this");
+    for (let i = 0; i < data.data.length; i++){
+        const url = data.data[i].images.original.url;
+        console.log(url);
+        gifContainer.innerHTML += `<img src=${url} class = "col-3 mb-3">`;
+    }
+}
+
+getDogFact()
